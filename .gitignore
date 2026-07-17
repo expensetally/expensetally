@@ -24,3 +24,6 @@ supabase/.temp/
 # Local verification artifacts (throwaway design/QA screenshots + Playwright MCP)
 ds-*.png
 .playwright-mcp/
+
+# Large reference videos — too big for git (keep PNG/webp references only)
+*.mp4
