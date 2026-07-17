@@ -14,3 +14,13 @@ build/
 # OS / editor
 .DS_Store
 Thumbs.db
+.superpowers/
+
+coverage/
+*.tsbuildinfo
+.vercel/
+supabase/.temp/
+
+# Local verification artifacts (throwaway design/QA screenshots + Playwright MCP)
+ds-*.png
+.playwright-mcp/
