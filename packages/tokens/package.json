@@ -1,0 +1,14 @@
+{
+  "name": "@expense-tally/tokens",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check src"
+  },
+  "devDependencies": { "vitest": "^3.0.0", "typescript": "^5.7.0" }
+}
