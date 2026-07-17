@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "./tokens.generated.css";
+
+body {
+  background: var(--et-bg);
+  color: var(--et-ink);
+  font-family: var(--font-urbanist), 'Urbanist', sans-serif;
+}

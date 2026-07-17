@@ -1,0 +1,58 @@
+/* GENERATED from @expense-tally/tokens — do not edit by hand. Run: pnpm --filter web gen:tokens */
+@theme {
+  --color-lime: #E7FE55;
+  --color-powder-blue: #C5E9F0;
+  --color-black: #1A1A1A;
+  --color-charcoal: #2B2B2B;
+  --color-cream: #F4F4EC;
+  --color-page: #E9E9E2;
+  --color-positive: #1C9E77;
+  --color-alert: #EF5A2A;
+  --color-muted: #8A8A82;
+  --color-muted-text: #6F7168;
+  --color-body-secondary: #6E6E66;
+  --color-label: #A0A098;
+  --color-nav-idle: #4A4A42;
+  --color-dark-card-muted: #9A9A92;
+  --color-border: #ECECE4;
+  --color-border-card: #EFEFE8;
+  --color-border-input: #E2E2DA;
+  --color-divider: #F0F0E8;
+  --color-divider-row: #F4F4EC;
+  --color-checkbox-idle: #D4D4CC;
+  --color-olive: #5B6B12;
+  --color-black-a06: rgba(0,0,0,0.06);
+  --color-black-a08: rgba(0,0,0,0.08);
+  --color-black-a14: rgba(0,0,0,0.14);
+  --color-black-a40: rgba(0,0,0,0.4);
+  --color-lime-a15: rgba(231,254,85,0.15);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 22px;
+  --radius-xxl: 24px;
+  --radius-card: 26px;
+  --radius-xxxl: 28px;
+  --radius-pill: 9999px;
+  --shadow-l1: 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-l2: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-l3: 0 18px 50px rgba(0,0,0,0.16);
+  --font-sans: var(--font-urbanist), 'Urbanist', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+}
+
+:root {
+  --et-bg: #E9E9E2;
+  --et-surface: #FFFFFF;
+  --et-cream: #F4F4EC;
+  --et-ink: #1A1A1A;
+  --et-pill: #2B2B2B;
+  --et-accent: #E7FE55;
+  --et-accent-deep: #E7FE55;
+  --et-info: #C5E9F0;
+  --et-muted: #6F7168;
+  --et-positive: #1C9E77;
+  --et-alert: #EF5A2A;
+  --et-warn: #E8A13F;
+  --et-warn-deep: #B8721A;
+}
