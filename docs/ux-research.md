@@ -63,4 +63,67 @@ Mint puts a "Top recommendations" section above "Other expenses." Monarch is a s
 
 ---
 
-*Next research blocks (written before their build phases): expense list density & filtering; bank-linking trust cues (Phase 2/3); dashboard composition (Phase 3/4); reports assembly (Phase 4).*
+## Flow 2: Expenses List (density, grouping, states)
+*Researched 2026-07-15, before Phase 2B (capture UX) build.*
+
+Sources examined: [Mercury transactions](https://mobbin.com/screens/a7432ddf-83b9-4ca1-b451-1704f18afe41) and [with pending/failed states](https://mobbin.com/screens/628c4fb3-1ede-432f-be42-0d6dfd29d9c9), [Hyundai Card recent activity](https://mobbin.com/screens/e9132299-d4b0-446d-b4a9-10763d9aa761), [Wise activity](https://mobbin.com/screens/62ecd9e8-86a2-4d2b-8d67-678e1693356c) and [filtered variants](https://mobbin.com/screens/36ef1a77-b3dc-42a0-8fff-220a5714f74f) (iOS).
+
+### Pattern 6 — Date-section grouping with relative headers
+Every strong list groups rows under date headers ("Today", "Yesterday", then absolute dates). Rows stay two-line: primary (merchant) + secondary (method/category), amount right-aligned. **Ours:** sections by `spent_on` (Today/Yesterday/absolute), row = category dot + merchant + category name, amount right in `formatMinor`.
+
+### Pattern 7 — Processing/attention states live inline as badges
+Mercury renders Pending and Failed as small tinted badges inside the row — the list itself is the status surface (consistent with Flow 1's "state on the record"). **Ours:** `Processing…` (extraction running), `Needs review` (lime badge — our attention color, tap → review screen), `Failed` with plain-language explanation on the detail view.
+
+### Pattern 8 — Period total above the list; filters as a chip row
+Hyundai Card leads with the period's total spend before any rows — an at-a-glance answer. Wise/Mercury put search + filter chips in one horizontal row. **Ours (V1 scope):** month total header (home_currency only per decision #2); search + category filter chips; deeper filtering waits for the web table.
+
+### Anti-patterns
+- Mercury's five-icon bank nav and Wise's multi-currency balance chrome don't apply — audience-of-one, capture-first.
+- No infinite unsectioned feeds: date sections keep tax-time scanning possible.
+
+---
+
+## Flow 3: Budgets (progress, thresholds, over-budget)
+*Researched 2026-07-15, before Phase 3D build.*
+
+Sources examined: [Mint October budgets](https://mobbin.com/screens/09b423cf-4152-4ba1-a2fb-148055a16928), [Origin breakdown & budget](https://mobbin.com/screens/413f86df-ddd9-4956-8dfa-515256bd949d), [Copilot categories](https://mobbin.com/screens/97817e4a-1922-4094-b6bb-0c5b8478f853), [YNAB plan](https://mobbin.com/screens/08f77ff0-b724-48a8-8986-0a9da5143d00) (iOS). The visual identity is still governed by the Finly kit (design-system.md §4, screen 3 → Budgets: stat card + category bars); these sources inform interaction only.
+
+### Pattern 9 — Period total on top, per-budget rows below
+Mint leads with the month's headline ("$3,303 Left · $206 of $3,508 spent") then lists per-category rows. Each row: name (left), a **"$X left" / "$X over"** status (right), a thin progress bar, and the raw "$spent of $limit" beneath. **Ours:** a stat card (total budget + budget count, per design-system) then a row per budget with a progress bar and a remaining/over label.
+
+### Pattern 10 — Over-budget flips color, not just fills the bar
+Mint renders under-budget bars green and the over-budget row's bar/label in pink/red ("$40 over"). The bar communicates state by color, the label by number. **Ours:** under = accent-deep lime fill; approaching (≥ alert_threshold_pct) = amber; over (≥100%) = error red + "$X over". The threshold is per-budget (`alert_threshold_pct`, default 80).
+
+### Pattern 11 — Inline edit affordance per budget; one add action
+Mint/Copilot put a pencil on each row and a single "+" / "Add a category" to create. Copilot separates a total ring from the category list. **Ours:** tap a budget row → edit sheet (amount, category-or-overall, threshold); one "New budget" pill. Free plan caps at one budget (server-enforced) — the add action shows an upgrade hint when a free user already has one.
+
+### Anti-patterns
+- No income/"ready to assign"/zero-based envelope model (YNAB, Mint income rows) — we track spend against limits, not allocate income.
+- No fund/snooze/rollover mechanics — a budget is a monthly limit with a progress read, nothing more in V1.
+
+---
+
+## Flow 4: Web Dashboard (composition, filters, charts)
+*Researched 2026-07-15, before Phase 4B build.*
+
+Sources examined: [Rocket Money spending](https://mobbin.com/screens/b97356ea-e602-4545-bdc9-072d6e36e84a) and [breakdown table](https://mobbin.com/screens/2c672084-8391-462c-b8d1-44fe11646973), [Quicken reports](https://mobbin.com/screens/a751973e-9f31-4c0a-a56b-2af193076536), [YNAB spending breakdown](https://mobbin.com/screens/3c933417-3b9b-47f0-98c9-86699dcbe294), [Monarch dashboard](https://mobbin.com/screens/1ee5019a-8b0d-44d2-a5ee-64a1c4f4139e) (web). Web keeps the Finly identity (design-system.md — cream/lime/black) at desktop density; these inform layout only.
+
+### Pattern 12 — Left sidebar nav + period selector on top
+Every web finance app: persistent left sidebar (Dashboard / Expenses / Budgets / Reports / Settings) and a period control at the top of the content (Last month / This month / Custom range). **Ours:** left sidebar with our nav; period selector (This month default, plus Last month + custom range) driving every widget.
+
+### Pattern 13 — Donut breakdown is the centerpiece; total in the hole
+Rocket Money / Quicken / YNAB all center a category donut with the period **total spend in the center**, beside a category table (name, % of spend, amount; some add a period-over-period change arrow). **Ours (design-system centerpiece):** a donut of spend-by-category with total in the hole (lime + pastel + neutrals from our palette), paired with a category table (category, % of spend, amount via `formatMinor`). Foreign-currency spend listed separately per decision #2 — no FX blending.
+
+### Pattern 14 — Spend-over-time as bars/area above the fold
+A per-period bar or area chart of spend over time (by day this month, by month for ranges) sits above or beside the donut. **Ours:** a bar chart (spend per day for a month, per month for a range), hand-rolled SVG in the Finly style (lime bars, hatch texture optional). Zero charting dependency — full palette control.
+
+### Pattern 15 — Top merchants / frequent spend + export
+Rocket Money's "Frequent spend" and "Largest purchases", Quicken/YNAB "Export". **Ours:** a Top merchants list (merchant, count, total) and a CSV/PDF export affordance (CSV is free-tier per §7). Filters: date range + category, applied across all widgets.
+
+### Anti-patterns
+- No net-worth / income / investments / credit-score modules (Rocket Money, Monarch) — we track business spend, not net worth.
+- No account-balance sidebar (YNAB) — an audience-of-one expense view, not multi-account banking.
+
+---
+
+*Research complete for V1 flows. Reports assembly detail (Phase 5) reuses the expenses-table + export patterns above.*

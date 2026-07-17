@@ -36,10 +36,10 @@ Unit + property tests on: matching scorer and duplicate thresholds, money math, 
 
 ## Visual identity
 
-Accent `#2E7D5B`, deep `#1F5540`, ink `#1A1A2E`, muted `#6B7280`. Calm, high-contrast, generous spacing, plain-spoken copy. Patterns learned from competitors, screens designed as our own (ux-research.md governs per flow).
+Governed by [design-system.md](../../design-system.md): the user-supplied reference kit in `/Screenshots` (cream `#F2F3E8`, lime `#E7FE55`, black pills), replicated faithfully in element anatomy, palette, and hierarchy — supersedes the brief's green palette (decision #11). Copy stays ours, plain-spoken. UX structure per flow still governed by ux-research.md.
 
 ## Open items
 
 - Service role key / DB password needed before Phase 1 migrations.
-- Confirm ownership of `expensetally.com` (MX for inbound alias domain) before Phase 2.
 - Extraction bake-off vendor #2 choice at Phase 2 exit.
+- Commercial usage rights for the reference UI kit before launch.
