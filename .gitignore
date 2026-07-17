@@ -25,5 +25,8 @@ supabase/.temp/
 ds-*.png
 .playwright-mcp/
 
+# Design reference screenshots — kept local only, excluded from the repo
+Screenshots/
+
 # Large reference videos — too big for git (keep PNG/webp references only)
 *.mp4
